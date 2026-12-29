@@ -6,33 +6,24 @@ The SDKs submit the action for authorization, wait for human approval when requi
 
 ## Build and install
 
-Clone this repository. The TypeScript package requires Node.js 22 or later. The Python package requires Python 3.11 or later. Both clients have zero third-party runtime dependencies.
+The TypeScript package requires Node.js 22 or later. The Python package requires Python 3.11 or later. Both clients have zero third-party runtime dependencies.
 
-**TypeScript**
-
-```sh
-cd packages/sdk
-npm ci
-npm pack
-```
-
-Install the resulting `aurels-sdk-0.1.0.tgz` in your application with `npm install /path/to/aurels-sdk-0.1.0.tgz`. Use `import { Aurels, createGuardedExecutor } from "@aurels/sdk"`.
-
-**Python**
-
-With a virtual environment active, run this from the repository root.
+Download the npm archive or Python wheel from the [GitHub release](https://github.com/Adam-Guerin/aurels-sdk/releases/tag/v0.1.0).
 
 ```sh
-python -m pip install ./packages/sdk-python
+npm install ./aurels-sdk-0.1.0.tgz
+python -m pip install ./aurels_control_plane-0.1.0-py3-none-any.whl
 ```
 
-Use `from aurels_control_plane import Aurels`. Both packages are distributed from source here.
+For Python, use an activated virtual environment. Import `Aurels` and `createGuardedExecutor` from `@aurels/sdk`, or use `from aurels_control_plane import Aurels`.
+
+To build from a source checkout, run `npm --prefix packages/sdk ci`, then `npm pack ./packages/sdk` from the repository root. For Python, run `python -m pip install ./packages/sdk-python`.
 
 ## Protected Notes demo
 
 The TypeScript and Python examples both write a local note after claiming a permit. They then ask to write a note labeled for an external destination, expect a policy block, and check that the file still contains only the first note.
 
-To connect to an Aurels installation, create an operator API key and bind it to a registered agent. Stage and activate these policies for that agent, using provider `local`, operation `notes.append` and category `write`.
+Start [Aurels Community v0.1.0](https://github.com/Adam-Guerin/aurels-community/releases/tag/v0.1.0) locally and follow its quickstart to create a workspace. Create a dedicated operator API key and bind it to a registered agent. Stage and activate these policies for that agent, using provider `local`, operation `notes.append` and category `write`.
 
 | Decision | Condition |
 | --- | --- |
@@ -48,10 +39,10 @@ Set the following in the demo process environment.
 | `AURELS_AGENT_ID` | Exact registered agent ID |
 | `AURELS_EXAMPLE_OUTPUT` | Path to a new file in a writable directory, different for each run |
 
-From the repository root, run either example. The TypeScript build writes the SDK to `packages/sdk/dist`.
+Run either example from the repository root. Install its release artifact into this checkout or the active Python environment first. Each run needs a different, nonexistent output file.
 
 ```sh
-npm --prefix packages/sdk run build
+npm install --no-save --package-lock=false ./aurels-sdk-0.1.0.tgz
 node examples/protected-notes/protected-notes.mjs
 ```
 
@@ -63,7 +54,7 @@ A successful run reports one local write and one blocked write. Find the two dec
 
 ## Verify locally
 
-Build the TypeScript package and install the Python package first. These commands use a loopback API fixture and require no Aurels account or credentials.
+Install both packages as above before running the tests. These commands use a loopback API fixture and require no Aurels account or credentials.
 
 ```sh
 python -m unittest discover -s packages/sdk-python/tests

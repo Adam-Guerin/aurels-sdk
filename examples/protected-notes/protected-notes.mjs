@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
 import { env } from "node:process";
-import { Aurels, createGuardedExecutor } from "../../packages/sdk/dist/index.js";
+import { Aurels, createGuardedExecutor } from "@aurels/sdk";
 
 function required(name) {
   assert.ok(env[name], `Set ${name} before running the demo.`);
