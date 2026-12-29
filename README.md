@@ -8,14 +8,14 @@ The SDKs submit the action for authorization, wait for human approval when requi
 
 The TypeScript package requires Node.js 22 or later. The Python package requires Python 3.11 or later. Both clients have zero third-party runtime dependencies.
 
-Download the npm archive or Python wheel from the [GitHub release](https://github.com/Adam-Guerin/aurels-sdk/releases/tag/v0.1.0).
+Install the clients from npm and PyPI. The [GitHub release](https://github.com/Adam-Guerin/aurels-sdk/releases/tag/v0.1.0) also contains the original release archives.
 
 ```sh
-npm install ./aurels-sdk-0.1.0.tgz
-python -m pip install ./aurels_control_plane-0.1.0-py3-none-any.whl
+npm install @adamguerin/sdk@0.1.0
+python -m pip install aurels-control-plane==0.1.0
 ```
 
-For Python, use an activated virtual environment. Import `Aurels` and `createGuardedExecutor` from `@aurels/sdk`, or use `from aurels_control_plane import Aurels`.
+For Python, use an activated virtual environment. Import `Aurels` and `createGuardedExecutor` from `@adamguerin/sdk`, or use `from aurels_control_plane import Aurels`.
 
 To build from a source checkout, run `npm --prefix packages/sdk ci`, then `npm pack ./packages/sdk` from the repository root. For Python, run `python -m pip install ./packages/sdk-python`.
 
@@ -39,10 +39,10 @@ Set the following in the demo process environment.
 | `AURELS_AGENT_ID` | Exact registered agent ID |
 | `AURELS_EXAMPLE_OUTPUT` | Path to a new file in a writable directory, different for each run |
 
-Run either example from the repository root. Install its release artifact into this checkout or the active Python environment first. Each run needs a different, nonexistent output file.
+Run either example from the repository root. Install its package into this checkout or the active Python environment first. Each run needs a different, nonexistent output file.
 
 ```sh
-npm install --no-save --package-lock=false ./aurels-sdk-0.1.0.tgz
+npm install --no-save --package-lock=false @adamguerin/sdk@0.1.0
 node examples/protected-notes/protected-notes.mjs
 ```
 
