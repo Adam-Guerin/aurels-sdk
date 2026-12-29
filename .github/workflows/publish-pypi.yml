@@ -1,0 +1,46 @@
+name: Publish Aurels SDK to PyPI
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - name: Download and verify the tested v0.1.0 wheel
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir dist
+          wheel=aurels_control_plane-0.1.0-py3-none-any.whl
+          curl --fail --silent --show-error --location \
+            "https://github.com/Adam-Guerin/aurels-sdk/releases/download/v0.1.0/$wheel" \
+            --output "dist/$wheel"
+          printf '%s  %s\n' '5415074f957e13e3637c8163c4a6ab97529a70c768f0be15e224aecff7782b03' "dist/$wheel" |
+            sha256sum --check --strict
+      - name: Publish via PyPI Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+
+  verify:
+    needs: publish
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Install from the public PyPI index
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/registry-test"
+          python="$RUNNER_TEMP/registry-test/bin/python"
+          for attempt in {1..6}; do
+            if "$python" -m pip install --index-url https://pypi.org/simple/ --no-cache-dir --no-deps aurels-control-plane==0.1.0; then
+              "$python" -c 'from aurels_control_plane import Aurels; from importlib.metadata import version; assert version("aurels-control-plane") == "0.1.0" and callable(Aurels)'
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
